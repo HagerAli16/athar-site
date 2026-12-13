@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تحميل أثَر</title><link rel="icon" href="logo.png"><link rel="stylesheet" href="style.css"></head>
+<body><div class="wrap" style="text-align:center;padding:32px 20px">
+<img src="logo.png" alt="أثَر" width="96" style="border-radius:22px">
+<h1>أثَر — رفيقك اليومي</h1>
+<p id="msg">جاري تجهيز رابط التحميل...</p>
+<p><a id="btn" href="#" style="display:none;padding:14px 28px;background:#0F7F85;color:#fff;border-radius:14px;text-decoration:none;font-weight:700">تحميل التطبيق (أندرويد)</a></p>
+<p class="mut">بعد التحميل افتحي الملف واسمحي بالتثبيت من مصادر غير معروفة لو طلب منك.</p>
+</div>
+<script>
+fetch('version.json?'+Date.now()).then(r=>r.json()).then(v=>{
+  var ok=v.url&&/^https?:\/\//.test(v.url);
+  document.getElementById('msg').textContent=ok?('النسخة '+(v.version||'')):'رابط التحميل لسه ما اتضافش، جرّبي لاحقاً.';
+  if(ok){var b=document.getElementById('btn');b.href=v.url;b.style.display='inline-block';}
+}).catch(function(){document.getElementById('msg').textContent='تعذّر تحميل البيانات، جرّبي لاحقاً.';});
+</script></body></html>
